@@ -221,6 +221,47 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
 .fold-crease { position: absolute; top: 0; bottom: 0; left: 50%; width: 10px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.07) 35%, rgba(255,255,255,0.18) 50%, rgba(0,0,0,0.07) 65%, rgba(0,0,0,0) 100%); pointer-events: none; }
 .fold-cam { position: absolute; top: 9px; right: 24%; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3b3b55 0%, #0a0a12 70%); box-shadow: 0 0 0 1.5px rgba(0,0,0,0.35); }
 .phone.fold .map-chip { bottom: 12px; left: 12px; }
+
+/* 타 플랫폼 비교 · 노출 기준 */
+.vs { margin-top: 26px; background: var(--card); border: 2px solid var(--accent); border-radius: 20px; padding: 22px 18px 18px; }
+.vs-head { text-align: center; }
+.vs-tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; }
+.vs-head h3 { margin: 10px 0 0; font-size: clamp(20px, 5.8vw, 26px); font-weight: 900; letter-spacing: -0.03em; }
+.vs-head h3 b { color: var(--accent); }
+.vs-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+.vs-badge { display: flex; flex-direction: column; align-items: center; background: linear-gradient(160deg, #7a50ff 0%, #6136ee 55%, #4b22c6 100%); color: #fff; border-radius: 16px; padding: 14px 8px 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 #34188f, 0 12px 22px -10px rgba(107, 61, 242, 0.6); }
+.vs-badge small { font-size: 13px; font-weight: 700; color: #e6defd; }
+.vs-badge strong { font-size: clamp(40px, 12vw, 52px); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; color: #ffe27a; font-variant-numeric: tabular-nums; }
+.vs-badge strong i { font-style: normal; font-size: 0.55em; margin-left: 2px; }
+.vs-badge span { font-size: 17px; font-weight: 900; }
+.vs-bars { display: grid; gap: 10px; }
+.vs-row { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.vs-name { font-weight: 700; }
+.vs-bar { height: 14px; background: #eeebf6; border-radius: 999px; overflow: hidden; }
+.vs-bar i { display: block; height: 100%; background: #c9c3dc; border-radius: 999px; }
+.vs-row b { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 13px; text-align: right; min-width: 92px; }
+.vs-row.me { color: var(--accent); }
+.vs-row.me .vs-bar i { background: var(--accent); }
+.vs-row.me b { color: var(--accent); font-weight: 900; font-size: 15px; }
+.vs-note { margin: 14px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+.rank { margin-top: 16px; background: var(--ink); color: #fff; border-radius: 20px; padding: 24px 18px 20px; text-align: center; }
+.rank-tag { display: inline-block; font-size: 13px; font-weight: 700; color: #b79cff; border: 1px solid rgba(183,156,255,0.45); border-radius: 999px; padding: 4px 12px; }
+.rank-title { margin: 12px 0 18px; font-size: clamp(24px, 7vw, 30px); font-weight: 900; line-height: 1.3; letter-spacing: -0.03em; color: #fff; }
+.rank-title b { color: #ffe27a; }
+.rank-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rank-col { border-radius: 14px; padding: 14px 10px; }
+.rank-col small { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.rank-col p { margin: 0; font-size: 15px; line-height: 1.5; }
+.rank-col.other { background: rgba(255,255,255,0.06); color: #9d95b8; }
+.rank-col.other p b { color: #cfc8e6; text-decoration: line-through; text-decoration-color: rgba(255,120,120,0.8); text-decoration-thickness: 2px; }
+.rank-col.ours { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -10px rgba(107, 61, 242, 0.8); }
+.rank-col.ours small { color: #e6defd; }
+.rank-col.ours p b { color: #ffe27a; font-size: 18px; font-weight: 900; }
+.rank-chips { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.rank-chip { font-size: 14px; color: #e6defd; background: rgba(255,255,255,0.08); border-radius: 999px; padding: 6px 12px; }
+.rank-chip b { color: #fff; font-weight: 900; }
+.rank-chip.top { background: #ffe27a; color: var(--ink); font-weight: 900; }
+.rank-plus { color: #b79cff; font-weight: 900; }
 /* 누름 피드백 · 선택 표시 (UI/UX Pro Max 점검 반영) */
 .plan, .pbtn, .btn, .badge { transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease, box-shadow 120ms ease; -webkit-tap-highlight-color: transparent; }
 .plan:active, .pbtn:active { background: var(--accent-soft); }
@@ -455,10 +496,6 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
   <section>
     <h2 class="value-title"><span class="vt-lead">슬롯도, 기간도</span><span class="vt-one vt-big">많이 쓸수록, <b>더 저렴하게</b> !</span></h2>
 
-    <div class="rules">
-      <div class="rule"><b>슬롯 할인</b><span>20슬롯 <em>10%</em> · 30슬롯 <em>20%</em></span></div>
-      <div class="rule"><b>기간 할인</b><span>20슬롯 이상이면 2개월 <em>10%</em> · 3개월 <em>20%</em> 추가</span></div>
-    </div>
     <div class="calc-step">한 달 요금표<span class="vat">VAT 포함 · 칸을 눌러 보세요</span></div>
     <div class="ptable" id="ptable" role="radiogroup" aria-label="슬롯과 기간 선택"></div>
 
@@ -474,6 +511,36 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
         <s id="sList">198,000원</s>
         <strong id="sTotal">178,200원</strong>
         <span class="save" id="sSave">정가 대비 10% 할인 · 19,800원 절약</span>
+      </div>
+    </div>
+
+    <div class="vs">
+      <div class="vs-head"><span class="vs-tag">30슬롯 · 3개월 기준</span><h3>타 플랫폼보다 <b>훨씬 저렴합니다</b></h3></div>
+      <div class="vs-badges">
+        <div class="vs-badge"><small>A 플랫폼보다</small><strong>38<i>%</i></strong><span>저렴</span></div>
+        <div class="vs-badge"><small>B 플랫폼보다</small><strong>48<i>%</i></strong><span>저렴</span></div>
+      </div>
+      <div class="vs-bars">
+        <div class="vs-row me"><span class="vs-name">이거바방</span><span class="vs-bar"><i style="width:52%"></i></span><b>570,240원</b></div>
+        <div class="vs-row"><span class="vs-name">A 플랫폼</span><span class="vs-bar"><i style="width:84.2%"></i></span><b>924,000원</b></div>
+        <div class="vs-row"><span class="vs-name">B 플랫폼</span><span class="vs-bar"><i style="width:100%"></i></span><b>약 1,097,250원</b></div>
+      </div>
+      <p class="vs-note">대전 지역 · VAT 포함 · 정가 기준 (A·B는 각 사 공개 가격표, 2026년 12월 기준)</p>
+    </div>
+
+    <div class="rank">
+      <div class="rank-tag">최상단 노출 기준</div>
+      <h3 class="rank-title">돈이 아니라<br><b>실력</b>으로 올라갑니다</h3>
+      <div class="rank-compare">
+        <div class="rank-col other"><small>타 플랫폼</small><p>상단에 노출되려면<br><b>추가 유료 결제</b></p></div>
+        <div class="rank-col ours"><small>이거바방</small><p><b>추가 결제 0원</b><br>실적과 리뷰로 노출</p></div>
+      </div>
+      <div class="rank-chips">
+        <span class="rank-chip"><b>거래완료</b> 누적 실적</span>
+        <span class="rank-plus" aria-hidden="true">+</span>
+        <span class="rank-chip"><b>리뷰</b> 평점</span>
+        <span class="rank-plus" aria-hidden="true">=</span>
+        <span class="rank-chip top">최상단 노출</span>
       </div>
     </div>
   </section>
