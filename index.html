@@ -297,6 +297,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
 .fm { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; width: 92px; padding: 12px 0; border-radius: 14px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 900; }
 .fm-on { background: var(--accent); color: #fff; }
 .fm-plus { font-size: 22px; font-weight: 900; color: var(--accent); }
+.point.hero .hero-line { margin: 0; padding: 12px 10px; border-radius: 12px; background: rgba(255,255,255,0.1); font-size: 15px; line-height: 1.55; }
+.point.hero .hero-line + .hero-line { margin-top: 8px; }
+.point.hero .hero-line b { color: #ffe27a; font-weight: 900; font-size: 17px; }
 /* 누름 피드백 · 선택 표시 (UI/UX Pro Max 점검 반영) */
 .plan, .pbtn, .btn, .badge { transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease, box-shadow 120ms ease; -webkit-tap-highlight-color: transparent; }
 .plan:active, .pbtn:active { background: var(--accent-soft); }
@@ -471,7 +474,8 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
             <span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>공인중개사가 직접 가입</span>
             <span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>공인중개사가 직접 등록</span>
           </div>
-          <p>자격을 갖춘 공인중개사가 직접 올린 매물만 있어 손님은 믿고 연락하고, 중개사님은 같은 자격을 가진 분들과 정직하게 경쟁합니다.</p>
+          <p class="hero-line">자격을 갖춘 공인중개사가<br>직접 올린 매물만 있어<br><b>손님은 믿고 연락하고 !</b></p>
+          <p class="hero-line">중개사님은 같은 자격을 가진 분들과<br><b>정직하게 경쟁합니다 !</b></p>
         </div>
       </div>
     </div>
