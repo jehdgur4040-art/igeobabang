@@ -301,20 +301,13 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
 .point.hero .hero-line + .hero-line { margin-top: 8px; }
 .point.hero .hero-line b { color: #ffe27a; font-weight: 900; font-size: 17px; }
 
-/* 폰 옆 안내 문구 */
-.phone-wrap { position: relative; max-width: 340px; margin: 0 auto; padding-top: 30px; }
-.phone-cap { position: absolute; top: 0; left: -6px; z-index: 2; margin: 0; text-align: left; transform: rotate(-3deg); background: #ffe27a; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.35; border-radius: 14px; padding: 9px 14px 9px 12px; box-shadow: 0 8px 18px -6px rgba(27, 21, 48, 0.45); display: flex; align-items: center; gap: 8px; }
+/* 폰 위 안내 문구 */
+.phone-wrap { position: relative; max-width: 340px; margin: 0 auto; padding-top: 26px; }
+.phone-cap { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 2; margin: 0; white-space: nowrap; display: flex; align-items: center; gap: 6px; background: #ffe27a; color: var(--ink); font-size: clamp(13px, 3.9vw, 15px); font-weight: 700; border-radius: 999px; padding: 8px 16px 8px 12px; box-shadow: 0 0 0 3px #fff, 0 10px 20px -8px rgba(27, 21, 48, 0.5); }
 .phone-cap b { font-weight: 900; color: var(--accent); }
-.phone-cap .cap-txt { display: block; }
-@media (min-width: 620px) { .phone-cap .cap-txt b { display: block; } }
-.phone-cap .cap-ico { font-size: 22px; line-height: 1; }
-.phone-cap::after { content: ""; position: absolute; left: 34px; bottom: -8px; border: 8px solid transparent; border-top-color: #ffe27a; border-bottom: 0; }
-@media (min-width: 620px) {
-  .phone-wrap { max-width: 560px; padding-top: 0; display: flex; align-items: center; gap: 20px; }
-  .phone-wrap .phone { margin: 0; flex: 1; }
-  .phone-cap { position: relative; top: auto; left: auto; flex: none; width: 170px; font-size: 16px; }
-  .phone-cap::after { left: auto; right: -8px; bottom: auto; top: 50%; transform: translateY(-50%); border: 8px solid transparent; border-left-color: #ffe27a; border-right: 0; }
-}
+.phone-cap .cap-ico { font-size: 1.15em; line-height: 1; }
+.phone-cap::after { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); border: 7px solid transparent; border-top-color: #ffe27a; border-bottom: 0; }
+
 /* 누름 피드백 · 선택 표시 (UI/UX Pro Max 점검 반영) */
 .plan, .pbtn, .btn, .badge { transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease, box-shadow 120ms ease; -webkit-tap-highlight-color: transparent; }
 .plan:active, .pbtn:active { background: var(--accent-soft); }
@@ -467,7 +460,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
       <li class="flow-goal"><span class="flow-no">3</span><span>중개사님께<br><b>바로 문의</b></span></li>
     </ol>
     <div class="phone-wrap">
-      <p class="phone-cap"><span class="cap-ico" aria-hidden="true">❗</span><span class="cap-txt">회원들이 보는 <b>이거바방 화면</b>입니다.</span></p>
+      <p class="phone-cap"><span class="cap-ico" aria-hidden="true">❗</span><span class="cap-txt">회원들이 보는 <b>이거바방 실제 화면</b>입니다.</span></p>
       <figure class="phone fold">
         <div class="fold-screen">
           <span class="map-chip">동네 공인중개사 찾기</span>
